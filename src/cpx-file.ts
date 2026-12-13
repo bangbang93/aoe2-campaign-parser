@@ -35,10 +35,10 @@ export class CpxFile {
           this.scenarioNamesWithExtension.push(readStringFixed(buffer, 257, from))
           break
         case CpxVersion.CpxVersion2: {
-          let stringLength = buffer.readInt16LE()
+          buffer.readInt16LE()
           buffer.readInt16LE()
           this.scenarioNames.push(readString32(buffer, from))
-          stringLength = buffer.readInt16LE()
+          const stringLength = buffer.readInt16LE()
           buffer.readInt16LE()
           this.scenarioNamesWithExtension.push(decode(buffer.readBuffer(stringLength), from))
           break
